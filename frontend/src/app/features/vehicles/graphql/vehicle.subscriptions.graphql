@@ -1,0 +1,8 @@
+subscription OnVehicleStatusChanged {
+  vehicleStatusChanged {
+    id
+    plateNo
+    status
+    updatedAt
+  }
+}

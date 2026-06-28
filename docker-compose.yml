@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: demo-graphql-postgres
+    environment:
+      POSTGRES_DB: demo_graphql
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d demo_graphql"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend-api:
+    build:
+      context: .
+      dockerfile: backend/DemoGraphql.Api/Dockerfile
+    container_name: demo-graphql-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:5000
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=demo_graphql;Username=postgres;Password=postgres
+    ports:
+      - "5000:5000"
+
+  frontend-angular:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: demo-graphql-frontend
+    depends_on:
+      - backend-api
+    ports:
+      - "4200:80"
+
+volumes:
+  postgres_data:

@@ -1,0 +1,30 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$green-palette
+    ),
+    typography: Roboto,
+    density: 0
+  ));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f5f7f8;
+  color: #172026;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+button,
+a {
+  min-height: 40px;
+}

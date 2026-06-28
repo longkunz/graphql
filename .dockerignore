@@ -1,0 +1,14 @@
+.npm-cache/
+frontend/.angular/
+frontend/dist/
+frontend/node_modules/
+backend/**/bin/
+backend/**/obj/
+.codex
+.agents
+.codex-kit
+AGENT_FLOW.md
+AGENTS.md
+ARCHITECTURE.md
+.vs
+codex

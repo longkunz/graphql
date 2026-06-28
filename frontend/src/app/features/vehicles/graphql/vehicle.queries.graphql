@@ -1,0 +1,23 @@
+query GetVehicles {
+  vehicles {
+    id
+    plateNo
+    driverName
+    deviceImei
+    status
+    createdAt
+    updatedAt
+  }
+}
+
+query GetVehicle($id: UUID!) {
+  vehicleById(id: $id) {
+    id
+    plateNo
+    driverName
+    deviceImei
+    status
+    createdAt
+    updatedAt
+  }
+}

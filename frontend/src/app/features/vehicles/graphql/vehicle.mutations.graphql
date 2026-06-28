@@ -1,0 +1,24 @@
+mutation CreateVehicle($input: CreateVehicleInput!) {
+  createVehicle(input: $input) {
+    id
+    plateNo
+    driverName
+    deviceImei
+    status
+    createdAt
+    updatedAt
+  }
+}
+
+mutation UpdateVehicleStatus($input: UpdateVehicleStatusInput!) {
+  updateVehicleStatus(input: $input) {
+    id
+    plateNo
+    status
+    updatedAt
+  }
+}
+
+mutation DeleteVehicle($id: UUID!) {
+  deleteVehicle(id: $id)
+}
